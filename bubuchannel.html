@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bubu Channel 🩵</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root {
+  --blue:#a8cdeb;
+  --deep:#568bb8;
+  --light:#f0f8ff;
+  --white:#ffffff;
+  --text:#425e78;
+  --silver:#d9e5ef;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:'DM Sans',sans-serif;
+ color:var(--text);
+ background:linear-gradient(135deg,#f5faff,#e3f1fc,#ffffff);
+ overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+button:focus-visible{outline:3px solid #568bb8;outline-offset:3px}
+
+#lockScreen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ text-align:center;
+ background:
+ radial-gradient(circle at 20% 20%,#fff,transparent 35%),
+ linear-gradient(145deg,#d9edfc,#f7fbff,#c9e2f6);
+}
+.lock-card{
+ width:min(440px,100%);
+ padding:36px 26px;
+ background:#ffffffd9;
+ border:1px solid white;
+ border-radius:30px;
+ box-shadow:0 20px 70px #5a8db52b;
+ backdrop-filter:blur(12px);
+}
+.tv-icon{font-size:78px;filter:drop-shadow(0 8px 10px #6c9fc34d)}
+.lock-card h1{font-size:35px;color:#568bb8;margin:10px 0}
+.lock-card p{line-height:1.8}
+input{
+ width:100%;padding:15px;
+ border:1px solid #c5dced;border-radius:15px;
+ background:white;text-align:center;
+ font-size:17px;color:var(--text);
+ margin:12px 0;outline:none;
+}
+input:focus{border-color:var(--deep)}
+.main-btn{
+ border:0;
+ background:linear-gradient(135deg,#8bb8dd,#568bb8);
+ color:white;padding:14px 24px;
+ border-radius:30px;font-size:14px;
+ font-weight:700;letter-spacing:.5px;
+ box-shadow:0 8px 20px #568bb833;
+ transition:.25s;
+}
+.main-btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #568bb844}
+.small-note{font-size:12px;color:#7e9ab3}
+
+.topbar{
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:14px 5%;
+ background:#ffffffed;
+ border-bottom:1px solid #dcebf6;
+ backdrop-filter:blur(12px);
+}
+.brand{font-family:'Playfair Display',serif;color:#568bb8;font-size:21px}
+.onair{font-size:11px;color:#568bb8;letter-spacing:2px;font-weight:700}
+.dot{
+ display:inline-block;width:8px;height:8px;
+ background:#6fa6d1;border-radius:50%;
+ margin-right:6px;animation:pulse 1.2s infinite;
+}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+
+nav{
+ display:flex;gap:9px;overflow-x:auto;
+ padding:12px 5%;background:#f1f8fe;
+ scrollbar-width:none;
+}
+nav button{
+ white-space:nowrap;border:1px solid #c9dfef;
+ color:#527fa5;background:white;
+ padding:9px 14px;border-radius:20px;font-size:12px;
+}
+nav button:hover{background:#e5f2fc}
+
+section{padding:75px 7%;scroll-margin-top:100px}
+.hero{
+ min-height:85vh;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ text-align:center;position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 50% 30%,#fff 0,#f4faff 30%,transparent 65%),
+ linear-gradient(140deg,#d9edfc,#fff,#cce4f7);
+}
+.hero::before,.hero::after{
+ content:"✦";position:absolute;color:#8bb7d9;
+ font-size:45px;animation:float 5s ease-in-out infinite;
+}
+.hero::before{top:15%;left:12%}
+.hero::after{bottom:18%;right:13%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-18px) rotate(20deg)}}
+.hero-tv{
+ width:min(480px,90%);
+ padding:25px;
+ background:linear-gradient(145deg,#a7cde9,#709fc4);
+ border:8px solid #edf6fd;
+ border-radius:35px;
+ box-shadow:0 25px 60px #568bb83d,inset 0 2px 5px #fff;
+ transform:rotate(-1deg);
+}
+.tv-screen{
+ padding:45px 15px;
+ background:linear-gradient(145deg,#fff,#eaf5fd);
+ border:5px solid #8eb9dc;border-radius:22px;
+}
+.tv-screen h1{
+ font-size:clamp(30px,7vw,54px);
+ line-height:1.1;color:#568bb8;margin:12px 0;
+}
+.tv-screen p{letter-spacing:3px;font-size:11px;color:#6487a7}
+.tv-controls{font-size:13px;margin-top:14px;color:white}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:28px 0 18px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#568bb8;font-weight:700}
+.section-title{
+ text-align:center;font-size:clamp(30px,5vw,43px);
+ color:#568bb8;margin:8px 0 12px;
+}
+.section-sub{
+ text-align:center;max-width:650px;
+ margin:0 auto 35px;line-height:1.8;color:#728da6;
+}
+.panel{
+ max-width:850px;margin:auto;padding:30px;
+ background:#ffffffd9;border:1px solid white;
+ border-radius:25px;box-shadow:0 15px 45px #568bb81c;
+}
+.news{
+ background:linear-gradient(135deg,#5e91bc,#a5cce9);
+ color:white;text-align:center;border-radius:25px;
+ padding:35px 22px;max-width:850px;margin:auto;
+ box-shadow:0 15px 35px #568bb82c;
+}
+.news .breaking{letter-spacing:4px;font-size:12px}
+.news h2{font-size:clamp(30px,6vw,48px);margin:15px 0}
+.news p{line-height:1.8}
+.ticker{
+ margin:22px -22px -35px;padding:12px;
+ background:#f2f8fd;color:#527fa5;
+ border-radius:0 0 25px 25px;font-size:13px;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:17px;max-width:1000px;margin:auto;
+}
+.card{
+ background:white;border:1px solid #dcebf6;
+ padding:24px;border-radius:22px;
+ box-shadow:0 10px 28px #568bb812;
+ text-align:center;transition:.25s;
+}
+.card:hover{transform:translateY(-5px)}
+.card .emoji{font-size:36px}
+.card h3{color:#568bb8;font-size:22px}
+.card p{line-height:1.7;font-size:14px}
+.weather{
+ max-width:700px;margin:auto;text-align:center;
+ padding:35px;background:linear-gradient(145deg,#fff,#eaf5fd);
+ border-radius:28px;border:1px solid white;
+}
+.weather-icon{font-size:65px;animation:float 4s infinite}
+.temperature{font-family:'Playfair Display',serif;font-size:45px;color:#568bb8}
+.question{
+ background:white;border-radius:18px;padding:22px;
+ margin:15px 0;border:1px solid #dcebf6;
+}
+.question p{font-weight:700}
+.answer{
+ display:block;width:100%;padding:12px;margin:8px 0;
+ border:1px solid #d1e3f1;border-radius:12px;
+ background:#f6fbff;color:#52718e;text-align:left;
+}
+.answer:hover{background:#e6f3fc}
+.result{font-weight:700;color:#568bb8;min-height:25px;margin-top:15px}
+.gift{
+ border:1px solid #d1e3f1;
+ background:linear-gradient(145deg,#fff,#eff7fd);
+ padding:24px;border-radius:22px;text-align:center;
+}
+.gift button{font-size:45px;background:none;border:0}
+.gift p{line-height:1.7}
+.movie{
+ max-width:800px;margin:auto;text-align:center;
+ background:linear-gradient(135deg,#527fa5,#a4c9e5);
+ color:white;padding:45px 25px;border-radius:25px;
+}
+.movie h2{font-size:38px}
+.movie p{line-height:1.9}
+.wishes{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:12px;max-width:900px;margin:auto;
+}
+.wish{
+ min-height:115px;border:1px solid #d1e3f1;
+ background:white;border-radius:18px;padding:15px;
+ color:#568bb8;font-weight:600;
+}
+.wish span{display:block;font-size:25px;margin-bottom:8px}
+.wish:hover{background:#eaf5fd;transform:translateY(-3px)}
+.reveal{
+ display:none;margin-top:15px;padding:18px;
+ background:#edf6fd;border-radius:16px;line-height:1.8;
+}
+.letter{
+ max-width:880px;margin:auto;
+ background:#fff;padding:clamp(22px,5vw,55px);
+ border-radius:10px 10px 25px 25px;
+ border:1px solid #dce8f1;
+ box-shadow:0 18px 50px #568bb821;
+ position:relative;
+}
+.letter::before{
+ content:"";position:absolute;top:0;left:0;right:0;height:9px;
+ background:repeating-linear-gradient(90deg,#a9cce7 0 20px,#fff 20px 30px);
+}
+.letter h2{text-align:center;color:#568bb8;font-size:36px}
+.letter p{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(18px,2.4vw,21px);
+ line-height:2.05;color:#49647d;margin:23px 0;
+}
+.signature{
+ text-align:right;color:#568bb8;
+ font-family:'Playfair Display',serif;font-size:23px;
+}
+.envelope{
+ max-width:650px;margin:auto;text-align:center;
+ padding:35px;background:linear-gradient(145deg,#fff,#eaf5fd);
+ border-radius:25px;border:1px solid #dcebf6;
+}
+.envelope-icon{font-size:75px}
+#promiseText{
+ display:none;text-align:left;line-height:1.95;
+ font-family:'Playfair Display',serif;font-size:19px;
+}
+.countdown{
+ display:flex;justify-content:center;gap:12px;
+ flex-wrap:wrap;margin:25px 0;
+}
+.countdown div{
+ background:white;border:1px solid #cfe2f1;
+ border-radius:16px;padding:15px;min-width:70px;
+ color:#568bb8;
+}
+.countdown strong{display:block;font-size:26px}
+.countdown small{font-size:10px;letter-spacing:1px}
+.final{
+ text-align:center;
+ background:linear-gradient(145deg,#dceefa,#fff,#cde5f7);
+ padding:80px 20px;
+}
+.final h2{font-size:clamp(38px,7vw,60px);color:#568bb8}
+footer{text-align:center;padding:28px;color:#6c8aa6;font-size:13px}
+#toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#527fa5;color:white;padding:13px 22px;
+ border-radius:30px;display:none;z-index:50;
+ box-shadow:0 8px 20px #0002;
+}
+.heart{
+ position:fixed;pointer-events:none;z-index:40;
+ animation:rise 3.5s linear forwards;
+}
+@keyframes rise{
+ 0%{opacity:0;transform:translateY(0) scale(.7)}
+ 15%{opacity:1}
+ 100%{opacity:0;transform:translateY(-100vh) rotate(35deg) scale(1.4)}
+}
+.firework{
+ position:fixed;z-index:45;pointer-events:none;
+ font-size:25px;animation:boom 1.5s ease-out forwards;
+}
+@keyframes boom{
+ 0%{opacity:1;transform:scale(.2)}
+ 100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2.3)}
+}
+@media(max-width:600px){
+ section{padding:55px 5%}
+ .panel{padding:22px}
+ .topbar{padding:12px 4%}
+ .brand{font-size:17px}
+ .onair{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+ <div class="lock-card">
+  <div class="tv-icon">📺</div>
+  <div class="eyebrow">A PRIVATE BIRTHDAY BROADCAST</div>
+  <h1>The Bubu Channel</h1>
+  <p>A little television station created for one very special person. 🩵</p>
+  <p><b>Enter your secret password to tune in.</b></p>
+  <input id="password" type="password" placeholder="Your secret password">
+  <button class="main-btn" onclick="unlock()">TURN ON THE TV ✨</button>
+  <p id="error" class="small-note"></p>
+  <p class="small-note">Only Bubu is allowed here. ♡</p>
+ </div>
+</div>
+
+<div id="website">
+
+<header class="topbar">
+ <div class="brand">♡ The Bubu Channel</div>
+ <div class="onair"><span class="dot"></span>ON AIR</div>
+</header>
+
+<nav>
+ <button onclick="go('home')">Home</button>
+ <button onclick="go('news')">Breaking News</button>
+ <button onclick="go('weather')">Love Weather</button>
+ <button onclick="go('interview')">Interview</button>
+ <button onclick="go('movie')">Movie</button>
+ <button onclick="go('wishes')">20 Wishes</button>
+ <button onclick="go('gifts')">Surprises</button>
+ <button onclick="go('letter')">My Letter</button>
+ <button onclick="go('promise')">My Promise</button>
+</nav>
+
+<section class="hero" id="home">
+ <div class="hero-tv">
+  <div class="tv-screen">
+   <div class="eyebrow">SPECIAL TRANSMISSION</div>
+   <h1>THE BUBU<br>CHANNEL</h1>
+   <p>LOVE • LAUGHTER • FOREVER</p>
+   <div style="font-size:35px">♡ ✦ ♡</div>
+  </div>
+  <div class="tv-controls">● POWER &nbsp; ◉ VOLUME &nbsp; ✧ CHANNEL</div>
+ </div>
+ <p class="hero-sub">A whole channel, just for you, my Bubu.</p>
+ <div class="eyebrow">25 DECEMBER 2026 • TURNING 20</div>
+ <div class="countdown">
+  <div><strong id="days">--</strong><small>DAYS</small></div>
+  <div><strong id="hours">--</strong><small>HOURS</small></div>
+  <div><strong id="minutes">--</strong><small>MINUTES</small></div>
+  <div><strong id="seconds">--</strong><small>SECONDS</small></div>
+ </div>
+ <button class="main-btn" onclick="go('news')">START THE BIRTHDAY SHOW ♡</button>
+</section>
+
+<section id="news">
+ <div class="eyebrow" style="text-align:center">CHANNEL 01 • BREAKING NEWS</div>
+ <div class="news">
+  <div class="breaking">✦ SPECIAL LIVE ANNOUNCEMENT ✦</div>
+  <h2>BREAKING NEWS!</h2>
+  <h2>OUR BUBU TURNS 20! 🎂</h2>
+  <p>Our newsroom has confirmed that the cutest person in the world is celebrating his birthday. Sources say one girl is extremely lucky to have him in her life. 🩵</p>
+  <div class="ticker">EXCLUSIVE UPDATE: BUBU IS LOVED MORE THAN WORDS CAN EXPLAIN • HAPPY 20TH BIRTHDAY •</div>
+ </div>
+</section>
+
+<section id="weather">
+ <div class="eyebrow" style="text-align:center">CHANNEL 02 • LOVE WEATHER</div>
+ <h2 class="section-title">Today's Love Forecast</h2>
+ <p class="section-sub">A very special weather report from Disha's heart.</p>
+ <div class="weather">
+  <div class="weather-icon">☁️ 🩵 ☀️</div>
+  <div class="temperature">100% Love</div>
+  <h3>Forecast for Bubu</h3>
+  <p>Unlimited hugs expected throughout the day.</p>
+  <p>Heavy showers of kisses, warm cuddles and sweet compliments.</p>
+  <p>Chance of missing you: 100%.</p>
+  <p>Long-term forecast: Togetherness, understanding and endless love. ♡</p>
+  <button class="main-btn" onclick="toast('Sending you one giant virtual hug! 🫂')">GET YOUR HUG 🫂</button>
+ </div>
+</section>
+
+<section id="interview">
+ <div class="eyebrow" style="text-align:center">CHANNEL 03 • EXCLUSIVE INTERVIEW</div>
+ <h2 class="section-title">An Interview With Disha</h2>
+ <p class="section-sub">The host has some very important things to say about her favourite person.</p>
+ <div class="cards">
+  <div class="card"><div class="emoji">🎤</div><h3>Question 01</h3><p>Who is your favourite person?</p><button class="main-btn" onclick="reveal('a1')">REVEAL ANSWER</button><div class="reveal" id="a1">A certain boy named Bubu. No competition. 🩵</div></div>
+  <div class="card"><div class="emoji">🥹</div><h3>Question 02</h3><p>What makes you smile instantly?</p><button class="main-btn" onclick="reveal('a2')">REVEAL ANSWER</button><div class="reveal" id="a2">His messages, his voice, his presence and all the little things he does.</div></div>
+  <div class="card"><div class="emoji">🩵</div><h3>Question 03</h3><p>What do you wish for him?</p><button class="main-btn" onclick="reveal('a3')">REVEAL ANSWER</button><div class="reveal" id="a3">A beautiful life, endless happiness, success and someone who always stands beside him.</div></div>
+  <div class="card"><div class="emoji">♾️</div><h3>Question 04</h3><p>How long will you love him?</p><button class="main-btn" onclick="reveal('a4')">REVEAL ANSWER</button><div class="reveal" id="a4">As long as my heart knows how to love. And even then, I would choose you. ♡</div></div>
+ </div>
+</section>
+
+<section id="movie">
+ <div class="eyebrow" style="text-align:center">CHANNEL 04 • MOVIE PREMIERE</div>
+ <h2 class="section-title">Coming Soon: Our Forever</h2>
+ <p class="section-sub">A romantic production starring two people who still have so many memories to make.</p>
+ <div class="movie">
+  <div style="letter-spacing:5px;font-size:11px">A DISHA MAINI PRODUCTION</div>
+  <h2>YOU & ME ♡</h2>
+  <div style="font-size:45px;margin:15px">🎞️ 🩵 🎬</div>
+  <p>Genre: Romance, laughter, little arguments, forgiveness, dreams and forever.</p>
+  <p>Starring: My Bubu & Your Disha.</p>
+  <p>Release date: Every day we choose each other.</p>
+  <button class="main-btn" style="background:white;color:#568bb8" onclick="toast('The best chapters are still waiting for us. 🩵')">WATCH THE TRAILER</button>
+ </div>
+</section>
+
+<section id="wishes">
+ <div class="eyebrow" style="text-align:center">CHANNEL 05 • TWENTY LITTLE WISHES</div>
+ <h2 class="section-title">20 Wishes for 20 Years</h2>
+ <p class="section-sub">Tap every little card. Each one has a wish from me to you.</p>
+ <div class="wishes" id="wishGrid"></div>
+</section>
+
+<section id="gifts">
+ <div class="eyebrow" style="text-align:center">CHANNEL 06 • SURPRISE BROADCAST</div>
+ <h2 class="section-title">Three Little Surprises</h2>
+ <p class="section-sub">Choose your surprise. No peeking before opening! 🎁</p>
+ <div class="cards">
+  <div class="gift"><button onclick="openGift(0)">🎁</button><h3>Gift No. 1</h3><p>Something sweet</p><div class="reveal" id="gift0">You are one of the best things that has ever happened to me. 🩵</div></div>
+  <div class="gift"><button onclick="openGift(1)">🎀</button><h3>Gift No. 2</h3><p>Something special</p><div class="reveal" id="gift1">One lifetime supply of hugs, kisses and forehead kisses from me. 🥹</div></div>
+  <div class="gift"><button onclick="openGift(2)">💝</button><h3>Gift No. 3</h3><p>Something magical</p><div class="reveal" id="gift2">A promise to keep making beautiful memories and choosing us. ♾️</div></div>
+ </div>
+ <div class="panel" style="margin-top:25px;text-align:center">
+  <div style="font-size:48px">🧴</div>
+  <h2 class="section-title" style="font-size:30px">A Little Perfume Surprise</h2>
+  <p>Because I know how much you love perfumes, here's a little imaginary birthday gift from me.</p>
+  <button class="main-btn" onclick="reveal('perfume')">UNWRAP YOUR GIFT</button>
+  <div class="reveal" id="perfume">✨ A beautiful fragrance for the boy who already makes my world smell like happiness. Your Disha would love to pick the perfect one for you. 🩵</div>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="eyebrow" style="text-align:center">THE MOST IMPORTANT BROADCAST • FROM MY HEART</div>
+ <h2 class="section-title">A Letter For My Bubu</h2>
+ <p class="section-sub">Some feelings deserve more than a few lines. So, this one is for you.</p>
+ <div class="letter">
+  <h2>To My Bubu, 🩵</h2>
+
+  <p>First of all, HAPPY 20TH BIRTHDAY, MY LOVE! 🥹❤️ I honestly don't know where to begin, because there are so many things I want to tell you. Sometimes I feel that no matter how many words I write, they will still fall short of explaining what you mean to me. But today I want to try. I want to give you something that you can read slowly, something that reminds you how special you are to me, and something that lets you see a little more of what goes on inside my heart.</p>
+
+  <p>Bubu, you are such an important part of my life. It is difficult to explain how one person can become part of so many little things. Your name can bring a smile to my face, a message from you can make an ordinary moment feel special, and sometimes just hearing your voice is enough to make me feel closer to you. There are days when I wish I could explain all these feelings without getting emotional, but I guess that's what happens when someone means this much to you.</p>
+
+  <p>When I think about 8 January 2021, I think about the beginning of something that has become such a big part of my life. We started this journey when we were younger, and look at us now. So much time has passed, so many things have changed, and we have both grown in our own ways. We have experienced happy moments, silly conversations, excitement, disagreements, misunderstandings and so many emotions. Our journey has never been about being perfect. It has been about two people learning about each other as life keeps moving forward.</p>
+
+  <p>I still want all the little things with you. I want random conversations, silly jokes, your unexpected messages, hearing about your day, sharing my smallest achievements and telling you things that might not even seem important to anyone else. I want those ordinary moments that become special simply because they are shared with you. Sometimes I don't need anything extraordinary. I just want to feel close to you and know that we are making time for each other.</p>
+
+  <p>There are also things I sometimes find difficult to express. I want you to understand that when I miss you, I genuinely miss you. When I ask for your time, it is because spending time with you matters to me. When I want reassurance, it is because feeling secure and loved matters to me. I don't need every moment to be perfect, and I don't expect you to understand everything without me explaining it. I just want us to listen to each other with patience and make each other feel important.</p>
+
+  <p>I know we have had our difficult days. There have been misunderstandings, arguments and moments when our feelings have not been expressed in the best way. Sometimes words hurt more than we intend them to. Sometimes a small thing becomes a big discussion. I know neither of us is perfect, and I don't want us to pretend that everything is always easy. But I want us to remember that we are on the same side. I want us to solve problems together instead of allowing them to create distance between us.</p>
+
+  <p>I want a relationship where we can talk openly, where we can share what hurts us without being afraid, where both of us can explain our feelings and where we genuinely try to understand one another. I want trust, respect, patience and reassurance to be part of our everyday life. I want us to learn how to handle difficult moments with more love and less anger. I want us to remember that loving someone also means listening to them, respecting their feelings and making an effort even when things are not easy.</p>
+
+  <p>And Bubu, I want you to know that I notice you in so many little ways. I love your smile. I love the moments when you make me laugh. I love the little things about you that probably seem completely normal to you but feel special to me. I love having someone whose birthday makes me excited enough to create an entire website just to make him smile. I wanted to do something different because a simple birthday wish did not feel enough for someone who means so much to me.</p>
+
+  <p>I hope you always chase your dreams. I hope you become successful in whatever you choose to do. I hope you get opportunities that make you proud, meet people who bring positivity into your life and discover new things that make you happy. I hope you never doubt your abilities just because something takes time. You are only twenty, and there is so much waiting for you. You don't have to have every answer today. Take your time, work towards what you want and remember to enjoy the journey too.</p>
+
+  <p>I want to celebrate your achievements, even the smallest ones. I want to encourage you when you feel tired, remind you of your strength when you feel unsure and be genuinely happy when something wonderful happens to you. I want you to have a life full of happiness, peace, good health, confidence and success. Even when I am not physically beside you, I hope you always know that there is someone who wishes the very best for you.</p>
+
+  <p>Sometimes I imagine our future, and I find myself smiling at the thought of all the things we have yet to experience. I imagine us growing older, becoming more mature, achieving our goals and making memories that we will laugh about years later. I imagine birthdays, celebrations, little trips, long conversations and all the simple moments that make life beautiful. I don't know exactly what the future will look like, but I know there are so many memories I would love to make with you.</p>
+
+  <p>I don't want a fairytale where nothing ever goes wrong. I want something real. I want two people who can be honest with each other, who can apologise when they are wrong, who can forgive, learn and grow. I want us to have our individual dreams and still support each other's journeys. I want us to celebrate each other's happiness rather than compete with it. I want us to feel like partners, not opponents, especially on the days when life becomes difficult.</p>
+
+  <p>There are moments when I wish you could look at yourself through my eyes. Maybe then you would understand why your smile makes me so happy, why your birthday feels like such a big occasion to me, and why I wanted to create this entire little world for you. You would see someone who is appreciated, missed, celebrated and loved. You would understand that this website is not just a collection of buttons and birthday messages. Every little section is my way of saying that I wanted to make you feel special.</p>
+
+  <p>Thank you for being a part of my life. Thank you for the memories we have made, the laughs, the conversations and all the little moments that have stayed with me. Thank you for being someone I can think about and smile. I may not always express my feelings perfectly. Sometimes I get emotional, sometimes I overthink, and sometimes I struggle to find the right words. But please know that there is a lot of love behind those feelings.</p>
+
+  <p>As you turn twenty, I wish you a beautiful new chapter. May this year bring you closer to your dreams. May you find courage when you need it, peace when life feels busy, happiness in the smallest things and success in everything you work hard for. May you always have reasons to smile. May you never forget your worth. And may you always feel proud of the person you are becoming.</p>
+
+  <p>I hope we keep making memories. I hope we keep learning about each other, keep finding new reasons to laugh and keep making time for the little things. I hope we become better at understanding each other and never stop appreciating the love we share. I want to look back one day and feel proud of how much we have grown, both individually and together.</p>
+
+  <p>If there is one thing I want you to remember after reading this letter, it is that you are very special to me. Not only on your birthday, not only when everything is happy and easy, but on ordinary days too. You are someone I care about deeply. Someone I want to see happy. Someone whose dreams matter to me. Someone I want to celebrate and someone I hope never forgets how loved he is.</p>
+
+  <p>And finally, my Bubu, I wish I could give you a hug right now and tell you all of this while looking into your eyes. I would probably get emotional halfway through, but I would still want you to hear every word. Until then, let this letter be my little hug from a distance. Keep it, read it whenever you miss me and remember that every paragraph was written with you in mind.</p>
+
+  <p>Happy 20th birthday, my favourite boy. Here's to your happiness, your dreams, our memories, our growth and all the beautiful days still waiting for us. I hope life is gentle with you. I hope your smile never fades. And I hope you always know how much you mean to me.</p>
+
+  <p>I love you, Bubu. More than I can fit into this letter, more than I can explain in one conversation, and in so many little ways that you may not even notice every day. ❤️</p>
+
+  <p>Happy Birthday once again, my love. You deserve the most beautiful things in life.</p>
+
+  <div class="signature">Forever yours,<br>Disha 🩵</div>
+ </div>
+</section>
+
+<section id="promise">
+ <div class="eyebrow" style="text-align:center">A PRIVATE PROMISE BROADCAST</div>
+ <h2 class="section-title">Something I Want You To Keep</h2>
+ <p class="section-sub">A little promise, sealed with all my love.</p>
+ <div class="envelope">
+  <div class="envelope-icon">💌</div>
+  <h2 class="section-title" style="font-size:30px">A Promise For You</h2>
+  <p>This letter is not just for today. It's something I want you to remember.</p>
+  <button class="main-btn" onclick="reveal('promiseText');this.style.display='none'">OPEN MY PROMISE ♡</button>
+  <div id="promiseText">
+   <p>I promise that I will never leave you. No matter how difficult things get, I will always try to hold your hand and work things out with you. I promise to choose you, stand by you, understand you and love you even on the days when things aren't perfect.</p>
+   <p>I don't promise that we'll never have bad days, but I promise that I'll never stop trying for us. I want to grow with you, make memories with you and keep choosing you every single day.</p>
+   <p>Even in a world full of people, my heart will keep finding its way back to you. You're my favourite person, my safe place and my forever Bubu. 🥹❤️</p>
+   <p style="text-align:right">Forever yours, Disha 🩵</p>
+  </div>
+ </div>
+</section>
+
+<section class="final" id="final">
+ <div class="eyebrow">END OF TODAY'S BROADCAST</div>
+ <h2>HAPPY 20TH BIRTHDAY, BUBU! 🎂</h2>
+ <div style="font-size:65px;margin:20px">🩵 🎀 ✨</div>
+ <p class="serif" style="font-size:23px;line-height:1.7">If I could choose one person to make a thousand more memories with, I'd still choose you.</p>
+ <p>Thank you for being you. I love you, Bubu. ❤️</p>
+ <button class="main-btn" onclick="fireworks()">CLICK FOR YOUR FINAL SURPRISE ✨</button>
+ <p id="finalMessage" class="serif" style="font-size:24px;color:#568bb8;margin-top:25px"></p>
+</section>
+
+<footer>
+ Made with endless love by Disha 🩵<br>
+ <span class="small-note">THE BUBU CHANNEL • A BROADCAST THAT WILL ALWAYS BE YOURS</span>
+</footer>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+function unlock(){
+ const pass=document.getElementById('password').value;
+ if(pass.toLowerCase()==='bubu'){
+  document.getElementById('lockScreen').style.display='none';
+  document.getElementById('website').style.display='block';
+  window.scrollTo(0,0);
+  toast('Welcome home, Bubu! 🩵');
+  setInterval(createHeart,1100);
+ }else{
+  document.getElementById('error').textContent='Oops! That is not the secret password. Try again. 🩵';
+ }
+}
+document.getElementById('password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')unlock();
+});
+
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function reveal(id){
+ const el=document.getElementById(id);
+ el.style.display=el.style.display==='block'?'none':'block';
+}
+function toast(message){
+ const t=document.getElementById('toast');
+ t.textContent=message;
+ t.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display='none',2800);
+}
+
+const wishes=[
+"May you always have a reason to smile. 😊",
+"May your dreams become reality. ✨",
+"May success find you everywhere. 🌟",
+"May your heart always feel peaceful. 🕊️",
+"May you always be surrounded by genuine people. 🩵",
+"May you never lose your beautiful smile. 🥹",
+"May every new year bring you growth. 🌱",
+"May you achieve everything you work for. 🏆",
+"May you travel to all the places you dream of. 🌍",
+"May your worries become lighter. ☁️",
+"May you always believe in yourself. ❤️",
+"May life surprise you in beautiful ways. 🎀",
+"May you stay healthy and happy. 🌸",
+"May you always feel appreciated. 💌",
+"May you never stop learning. 📖",
+"May you have courage on difficult days. 🦋",
+"May your future be full of opportunities. 🌈",
+"May we keep making beautiful memories. 📸",
+"May we keep understanding each other better. 🤍",
+"May you always remember how loved you are. ♾️"
+];
+
+const grid=document.getElementById('wishGrid');
+wishes.forEach((wish,i)=>{
+ const b=document.createElement('button');
+ b.className='wish';
+ b.innerHTML='<span>🎁</span>Wish '+(i+1);
+ b.onclick=()=>{
+  b.innerHTML='<span>🩵</span>'+wish;
+  b.style.background='#eaf5fd';
+ };
+ grid.appendChild(b);
+});
+
+const gifts=[
+"You are one of the best things that has ever happened to me. 🩵",
+"One lifetime supply of hugs, kisses and forehead kisses from me. 🥹",
+"A promise to keep making beautiful memories and choosing us. ♾️"
+];
+function openGift(i){
+ const el=document.getElementById('gift'+i);
+ el.style.display='block';
+ el.textContent=gifts[i];
+}
+
+function createHeart(){
+ if(document.hidden)return;
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['♡','🩵','🤍','✦','☁️'][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.bottom='-30px';
+ h.style.fontSize=(15+Math.random()*18)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),3600);
+}
+
+function fireworks(){
+ document.getElementById('finalMessage').textContent='You are loved more than you know, my Bubu. Forever and always. 🩵';
+ for(let i=0;i<45;i++){
+  const f=document.createElement('div');
+  f.className='firework';
+  f.textContent=['✨','🩵','🎉','🤍','⭐'][Math.floor(Math.random()*5)];
+  f.style.left=(10+Math.random()*80)+'vw';
+  f.style.top=(20+Math.random()*60)+'vh';
+  f.style.setProperty('--x',(Math.random()-.5)*300+'px');
+  f.style.setProperty('--y',(Math.random()-.5)*300+'px');
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),1600);
+ }
+}
+
+function updateCountdown(){
+ const target=new Date('2026-12-25T00:00:00+05:30').getTime();
+ let distance=Math.max(0,target-Date.now());
+ document.getElementById('days').textContent=Math.floor(distance/86400000);
+ document.getElementById('hours').textContent=Math.floor(distance/3600000%24);
+ document.getElementById('minutes').textContent=Math.floor(distance/60000%60);
+ document.getElementById('seconds').textContent=Math.floor(distance/1000%60);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
